@@ -1,0 +1,232 @@
+/*
+ * Document styling. Both themes are defined here as custom properties so switching
+ * is a single attribute flip on <html> — no reload, no flash of the wrong theme.
+ */
+
+:root {
+  --bg: #ffffff;
+  --fg: #1f2328;
+  --fg-muted: #59636e;
+  --border: #d1d9e0;
+  --border-subtle: #d1d9e0b3;
+  --link: #0969da;
+  --code-bg: #f6f8fa;
+  --code-inline-bg: #818b981f;
+  --quote-border: #d1d9e0;
+  --table-stripe: #f6f8fa;
+  --mark: #fff8c5;
+  --mark-active: #ffd33d;
+  --sel: #0969da26;
+
+  --tok-comment: #59636e;
+  --tok-string: #0a3069;
+  --tok-number: #0550ae;
+  --tok-keyword: #cf222e;
+  --tok-type: #953800;
+  --tok-func: #8250df;
+  --tok-meta: #0550ae;
+  --tok-ins: #116329;
+  --tok-del: #82071e;
+}
+
+:root[data-theme="dark"] {
+  --bg: #0d1117;
+  --fg: #e6edf3;
+  --fg-muted: #9198a1;
+  --border: #3d444d;
+  --border-subtle: #3d444db3;
+  --link: #4493f8;
+  --code-bg: #151b23;
+  --code-inline-bg: #656c7633;
+  --quote-border: #3d444d;
+  --table-stripe: #151b23;
+  --mark: #bb8009;
+  --mark-active: #e3a008;
+  --sel: #4493f833;
+
+  --tok-comment: #9198a1;
+  --tok-string: #a5d6ff;
+  --tok-number: #79c0ff;
+  --tok-keyword: #ff7b72;
+  --tok-type: #ffa657;
+  --tok-func: #d2a8ff;
+  --tok-meta: #79c0ff;
+  --tok-ins: #3fb950;
+  --tok-del: #f85149;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--fg);
+}
+
+body {
+  font-family: -apple-system, "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+  font-size: 15px;
+  line-height: 1.6;
+  overflow-wrap: break-word;
+  /* Keep the scrollbar in the OS theme rather than a bright light bar in dark mode. */
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] body { color-scheme: dark; }
+
+::selection { background: var(--sel); }
+
+#doc {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 32px 40px 60vh;
+}
+
+/* Trailing padding above lets the last heading still scroll to the top of the
+   viewport when jumped to from the outline. */
+
+/* ---------- headings ---------- */
+
+h1, h2, h3, h4, h5, h6 {
+  margin: 24px 0 16px;
+  font-weight: 600;
+  line-height: 1.25;
+  scroll-margin-top: 16px;
+}
+
+h1:first-child, h2:first-child, h3:first-child { margin-top: 0; }
+
+h1 { font-size: 2em; padding-bottom: .3em; border-bottom: 1px solid var(--border-subtle); }
+h2 { font-size: 1.5em; padding-bottom: .3em; border-bottom: 1px solid var(--border-subtle); }
+h3 { font-size: 1.25em; }
+h4 { font-size: 1em; }
+h5 { font-size: .875em; }
+h6 { font-size: .85em; color: var(--fg-muted); }
+
+/* ---------- text ---------- */
+
+p, blockquote, ul, ol, dl, table, pre, details { margin: 0 0 16px; }
+
+a { color: var(--link); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+strong { font-weight: 600; }
+
+hr {
+  height: 1px;
+  margin: 24px 0;
+  border: 0;
+  background: var(--border);
+}
+
+blockquote {
+  padding: 0 1em;
+  color: var(--fg-muted);
+  border-left: .25em solid var(--quote-border);
+}
+
+blockquote > :last-child { margin-bottom: 0; }
+
+/* ---------- lists ---------- */
+
+ul, ol { padding-left: 2em; }
+li + li { margin-top: .25em; }
+li > ul, li > ol { margin: .25em 0 0; }
+
+dt { margin-top: 12px; font-weight: 600; }
+dd { margin: 0 0 0 2em; color: var(--fg-muted); }
+
+li.task-list-item { list-style: none; }
+li.task-list-item > input[type="checkbox"] {
+  margin: 0 .4em .25em -1.4em;
+  vertical-align: middle;
+}
+
+/* ---------- code ---------- */
+
+code, pre, kbd, samp {
+  font-family: "Cascadia Mono", Consolas, "SF Mono", "Liberation Mono", monospace;
+  font-size: .875em;
+}
+
+:not(pre) > code {
+  padding: .2em .4em;
+  border-radius: 6px;
+  background: var(--code-inline-bg);
+  white-space: break-spaces;
+}
+
+pre {
+  padding: 14px 16px;
+  overflow: auto;
+  border-radius: 6px;
+  background: var(--code-bg);
+  line-height: 1.45;
+}
+
+pre > code {
+  display: block;
+  padding: 0;
+  background: none;
+  white-space: pre;
+}
+
+kbd {
+  padding: .2em .5em;
+  border: 1px solid var(--border);
+  border-bottom-width: 2px;
+  border-radius: 5px;
+  background: var(--code-bg);
+}
+
+/* ---------- syntax tokens ---------- */
+
+.tok-comment { color: var(--tok-comment); font-style: italic; }
+.tok-string  { color: var(--tok-string); }
+.tok-number  { color: var(--tok-number); }
+.tok-keyword { color: var(--tok-keyword); }
+.tok-type    { color: var(--tok-type); }
+.tok-func    { color: var(--tok-func); }
+.tok-meta    { color: var(--tok-meta); }
+.tok-ins     { color: var(--tok-ins); }
+.tok-del     { color: var(--tok-del); }
+
+/* ---------- tables ---------- */
+
+table {
+  display: block;
+  width: max-content;
+  max-width: 100%;
+  overflow: auto;
+  border-collapse: collapse;
+}
+
+th, td {
+  padding: 6px 13px;
+  border: 1px solid var(--border);
+}
+
+th { font-weight: 600; }
+tr:nth-child(2n) { background: var(--table-stripe); }
+
+/* ---------- media ---------- */
+
+img, video {
+  max-width: 100%;
+  height: auto;
+  border-radius: 4px;
+}
+
+img.broken {
+  padding: 8px 12px;
+  border: 1px dashed var(--border);
+  border-radius: 6px;
+  color: var(--fg-muted);
+  font-size: .875em;
+}
+
+/* ---------- find ---------- */
+
+::highlight(find) { background: var(--mark); color: #1f2328; }
+::highlight(find-active) { background: var(--mark-active); color: #1f2328; }
